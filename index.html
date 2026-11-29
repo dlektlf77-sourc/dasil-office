@@ -1290,7 +1290,7 @@
         <p class="note">막대 길이는 1위 XP 기준 비율 · 11-30 00:28 리더보드에서 2위와 +350점 차이로 1위예요.</p>
         <div class="countdown">
           <div>
-            <div class="lab">19:00 리그 마감까지</div>
+            <div class="lab">일요일 19:00 리그 마감까지</div>
             <div class="tm" id="league-timer">계산 중…</div>
           </div>
           <div style="text-align:right">
@@ -1308,7 +1308,7 @@
         <div class="routine">
           <div class="rt"><div class="em">📅</div><div class="h">평일</div><div class="sp"></div><div class="nm">3시간 간격 정시 학습</div></div>
           <div class="rt"><div class="em">🌞</div><div class="h">주말</div><div class="sp"></div><div class="nm">30분 간격 정시 학습</div></div>
-          <div class="rt"><div class="em">🇯🇵</div><div class="h">일본어</div><div class="sp"></div><div class="nm">섹션 8 · 유닛 28 점프 테스트 완료</div></div>
+          <div class="rt"><div class="em">🇯🇵</div><div class="h">일본어</div><div class="sp"></div><div class="nm">섹션 8 · 유닛 50 점프 테스트 완료</div></div>
         </div>
         <p class="note">점프 테스트는 +50 XP에 하트를 쓰지 않아요 · 하트가 모자라면 /practice로 먼저 회복해요.</p>
       </div>
@@ -1631,22 +1631,32 @@
     b.addEventListener('click', function () { showPlat(b.getAttribute('data-plat')); });
   });
 
-  // 리그 마감 카운트다운 (매일 19:00)
+  // 리그 마감 카운트다운 (매주 일요일 19:00 KST)
   var timer = document.getElementById('league-timer');
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function nextLeagueEnd() {
+    // 한국은 서머타임이 없어 UTC+9 고정. UTC 게터로 KST 벽시계를 읽는다.
+    var KST = 9 * 3600000;
+    var now = Date.now();
+    var k = new Date(now + KST);
+    var dow = k.getUTCDay();                       // 0 = 일요일
+    var addDays = (7 - dow) % 7;                   // 이번 주 일요일까지 남은 날
+    var end = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate() + addDays, 19, 0, 0, 0) - KST;
+    if (end <= now) { end += 7 * 86400000; }       // 일요일 19:00이 지나면 다음 주 일요일
+    return end;
+  }
   function tick() {
     if (!timer) { return; }
-    var now = new Date();
-    var end = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 19, 0, 0, 0);
-    var diff = end.getTime() - now.getTime();
+    var diff = nextLeagueEnd() - Date.now();
     if (diff <= 0) {
       timer.textContent = '마감 · 집계 중';
       return;
     }
-    var h = Math.floor(diff / 3600000);
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor((diff % 86400000) / 3600000);
     var m = Math.floor((diff % 3600000) / 60000);
     var s = Math.floor((diff % 60000) / 1000);
-    timer.textContent = h + ':' + pad(m) + ':' + pad(s);
+    timer.textContent = (d > 0 ? d + '일 ' : '') + h + ':' + pad(m) + ':' + pad(s);
   }
   tick();
   setInterval(tick, 1000);
