@@ -1636,6 +1636,11 @@
       scrollBottom();
     }
     renderAll();
+    window.setTimeout(scrollBottom, 120);
+
+    Array.prototype.slice.call(document.querySelectorAll('[data-tab="mailbox"],[data-goto="mailbox"]')).forEach(function (el) {
+      el.addEventListener('click', function () { window.setTimeout(scrollBottom, 90); });
+    });
 
     function appendMsg(m) {
       msgs.push(m);
@@ -1782,7 +1787,7 @@
       showBubble(k, pickLine(k), true);
     }, 7000);
 
-    if (location.hash === '#mailbox') { showTab('mailbox'); }
+    if (location.hash === '#mailbox') { showTab('mailbox'); window.setTimeout(scrollBottom, 150); }
   })();
 
 })();
