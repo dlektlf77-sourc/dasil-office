@@ -306,31 +306,40 @@
   .kk-frames .kk-f1{display:block;width:100%;height:auto}
   .kk-frames .kk-f{
     position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;
-    -webkit-mask-image:radial-gradient(ellipse 22% 18% at 49% 52%, #000 46%, rgba(0,0,0,0) 100%);
-    mask-image:radial-gradient(ellipse 22% 18% at 49% 52%, #000 46%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image:radial-gradient(ellipse 24% 19% at 47% 53%, #000 58%, rgba(0,0,0,0) 100%);
+    mask-image:radial-gradient(ellipse 24% 19% at 47% 53%, #000 58%, rgba(0,0,0,0) 100%);
     will-change:opacity;
   }
-  .kk-f2{animation:kkTypeA 1.35s linear infinite}
-  .kk-f3{animation:kkTypeB 1.35s linear infinite}
-  @keyframes kkTypeA{0%,24%{opacity:0}33%,50%{opacity:1}59%,100%{opacity:0}}
-  @keyframes kkTypeB{0%,56%{opacity:0}65%,81%{opacity:1}89%,100%{opacity:0}}
+  .kk-f2{animation:kkTypeA 1.15s linear infinite}
+  .kk-f3{animation:kkTypeB 1.15s linear infinite}
+  @keyframes kkTypeA{0%,22%{opacity:0}31%,49%{opacity:1}58%,100%{opacity:0}}
+  @keyframes kkTypeB{0%,55%{opacity:0}64%,80%{opacity:1}88%,100%{opacity:0}}
 
   /* 3-2) 키보드 타자 이펙트 */
-  .fx-keys{position:absolute;left:35%;top:43%;width:15%;height:13%;z-index:5;pointer-events:none}
-  .fx-keys i{
-    position:absolute;font-style:normal;font-weight:900;font-size:9px;line-height:1;
-    color:#FFF0BE;opacity:0;text-shadow:0 0 6px rgba(255,206,120,.95),0 0 12px rgba(255,178,96,.6);
-    animation:keySpark 1.35s ease-out infinite;
+  .fx-keys{position:absolute;left:28.5%;top:42.5%;width:14.5%;height:13.5%;z-index:5;pointer-events:none}
+  .fx-keys::before{
+    content:"";position:absolute;left:-26%;top:14%;width:150%;height:96%;border-radius:50%;
+    background:radial-gradient(ellipse at 50% 62%, rgba(255,230,158,.62), rgba(255,214,130,0) 72%);
+    mix-blend-mode:screen;opacity:.2;animation:keyGlow .575s ease-in-out infinite;
   }
-  .fx-keys i:nth-child(1){left:48%;top:56%;animation-delay:.12s}
-  .fx-keys i:nth-child(2){left:72%;top:36%;font-size:7px;animation-delay:.42s}
-  .fx-keys i:nth-child(3){left:24%;top:26%;font-size:8px;animation-delay:.72s}
-  .fx-keys i:nth-child(4){left:62%;top:68%;font-size:6px;animation-delay:1.02s}
+  @keyframes keyGlow{
+    0%,100%{opacity:.16;transform:scale(.96)}
+    45%{opacity:.58;transform:scale(1.04)}
+  }
+  .fx-keys i{
+    position:absolute;font-style:normal;font-weight:900;font-size:10px;line-height:1;
+    color:#FFF3C4;opacity:0;text-shadow:0 0 7px rgba(255,206,120,1),0 0 14px rgba(255,178,96,.7);
+    animation:keySpark 1.15s ease-out infinite;
+  }
+  .fx-keys i:nth-child(1){left:46%;top:58%;animation-delay:.1s}
+  .fx-keys i:nth-child(2){left:74%;top:38%;font-size:7px;animation-delay:.36s}
+  .fx-keys i:nth-child(3){left:20%;top:22%;font-size:9px;animation-delay:.62s}
+  .fx-keys i:nth-child(4){left:58%;top:74%;font-size:6px;animation-delay:.88s}
   @keyframes keySpark{
     0%{opacity:0;transform:translateY(4px) scale(.55)}
-    22%{opacity:1;transform:translateY(0) scale(1)}
-    58%{opacity:.45;transform:translateY(-8px) scale(1.05)}
-    100%{opacity:0;transform:translateY(-15px) scale(.85)}
+    22%{opacity:1;transform:translateY(0) scale(1.1)}
+    58%{opacity:.45;transform:translateY(-9px) scale(1.05)}
+    100%{opacity:0;transform:translateY(-16px) scale(.85)}
   }
 
   /* 4) 핀 상태 점 펄스 */
@@ -342,7 +351,7 @@
 
   @media (prefers-reduced-motion: reduce){
     .fx-lamp,.fx-screen,.fx-screen::after,.fx-screen b,.fx-bubble,
-    .fx-bubble .dots i,.fx-bubble.swap .t,.fx-badge i,.pin::after,.fx-keys i,.kk-f2,.kk-f3{animation:none !important}
+    .fx-bubble .dots i,.fx-bubble.swap .t,.fx-badge i,.pin::after,.fx-keys i,.fx-keys::before,.kk-f2,.kk-f3{animation:none !important}
   }
 
   /* ── room index ── */
