@@ -407,7 +407,7 @@
     transition:box-shadow .2s ease,background .2s ease,color .2s ease,border-color .2s ease;
   }
   .bubble::after{
-    content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;background:inherit;
+    content:"";position:absolute;left:var(--tx,50%);bottom:-5px;width:8px;height:8px;background:inherit;
     border-right:1px solid #EFD9DE;border-bottom:1px solid #EFD9DE;
     transform:translateX(-50%) rotate(45deg);border-radius:0 0 2px 0;
   }
@@ -1428,13 +1428,13 @@
     };
     var ORDER = ['kkungi', 'ruby', 'owl', 'toomi', 'heart', 'claude', 'gpt'];
     var SPOT = {
-      kkungi: { sx: 23, sy: 41, bx: 23, by: 32.5, ax: '-50%' },
-      ruby:   { sx: 58, sy: 44, bx: 56.5, by: 37, ax: '-50%' },
-      owl:    { sx: 76, sy: 40, bx: 75.5, by: 31, ax: '-50%' },
-      toomi:  { sx: 87, sy: 50, bx: 86, by: 45, ax: '-88%' },
-      heart:  { sx: 65, sy: 69, bx: 64.5, by: 62, ax: '-50%' },
-      claude: { sx: 37, sy: 70, bx: 36, by: 63, ax: '-50%' },
-      gpt:    { sx: 17, sy: 54, bx: 17, by: 48, ax: '-18%' }
+      kkungi: { sx: 26, sy: 41, bx: 22, by: 29, ax: '-50%', tx: '50%' },
+      ruby:   { sx: 57, sy: 45, bx: 50, by: 35, ax: '-50%', tx: '50%' },
+      owl:    { sx: 73, sy: 40, bx: 79, by: 26, ax: '-50%', tx: '50%' },
+      toomi:  { sx: 88, sy: 53, bx: 89, by: 46, ax: '-88%', tx: '88%' },
+      heart:  { sx: 65, sy: 69, bx: 66, by: 57, ax: '-50%', tx: '50%' },
+      claude: { sx: 37, sy: 70, bx: 33, by: 59, ax: '-50%', tx: '50%' },
+      gpt:    { sx: 17, sy: 54, bx: 17, by: 43, ax: '-18%', tx: '18%' }
     };
 
     var feed = document.getElementById('chatFeed');
@@ -1464,6 +1464,7 @@
       b.style.left = p.bx + '%';
       b.style.top = p.by + '%';
       b.style.setProperty('--ax', p.ax);
+      b.style.setProperty('--tx', p.tx || '50%');
       b.textContent = c.lines[0];
       bubbleLayer.appendChild(b);
       bubbles[k] = b;
