@@ -1936,7 +1936,9 @@
       var txt = document.createElement('span');
       if (url) {
         settokState.className = 'st-state on';
-        txt.textContent = settokHost(url) + ' 방 열기 준비 완료 · 주소는 이 브라우저에만 저장돼요';
+        txt.textContent = settokJustSaved
+          ? settokHost(url) + ' 저장 완료 · 버튼을 누르면 바로 열려요'
+          : settokHost(url) + ' 방 열기 준비 완료 · 주소는 이 브라우저에만 저장돼요';
         settokBtn.setAttribute('href', url);
         settokEditBtn.disabled = false;
         settokClearBtn.disabled = false;
@@ -1951,9 +1953,11 @@
     }
     function saveSettok(v) {
       try { localStorage.setItem(SETTOK_KEY, v); } catch (e) {}
+      settokJustSaved = true;
       paintSettok();
     }
     var settokDirect = '';
+    var settokJustSaved = false;
     function openSettok(e) {
       var url = getSettok();
       if (url) { return; } /* 저장된 주소가 있으면 링크가 그대로 새 탭으로 열려요 */
