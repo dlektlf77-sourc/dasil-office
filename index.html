@@ -2223,7 +2223,9 @@
       paintSettok();
     }
 
-    if (location.hash === '#mailbox') { showTab('mailbox'); scrollBottomSoon(); }
+    var hashTab = (location.hash || '').replace('#', '');
+    if (hashTab === 'mailbox') { showTab('mailbox'); scrollBottomSoon(); }
+    else if (hashTab === 'duo') { showTab('duo'); }
   })();
 
   /* ── 오피스 지도 · 꿍이 작업 말풍선 순환 (가벼운 타이머 1개) ── */
