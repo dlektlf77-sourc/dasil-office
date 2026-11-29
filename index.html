@@ -298,21 +298,6 @@
   .tl-item .c{font-size:12px;font-weight:700;line-height:1.4;letter-spacing:-0.015em}
   .tl-item .c span{display:block;font-size:10.5px;color:var(--muted);font-weight:600;margin-top:1px}
 
-  /* ── checklist ── */
-  .check{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;appearance:none;
-    border:0;background:transparent;font:inherit;color:inherit;padding:10px 2px;cursor:pointer;border-top:1px solid var(--line-soft)}
-  .check:first-child{border-top:0}
-  .box{
-    flex:0 0 auto;width:19px;height:19px;border-radius:7px;border:1.5px solid #DCCDB6;background:#fff;
-    margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;
-    transition:background .15s ease,border-color .15s ease;
-  }
-  .check[aria-pressed="true"] .box{background:var(--green);border-color:var(--green)}
-  .check .txt{flex:1 1 auto;min-width:0}
-  .check .txt b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.4}
-  .check[aria-pressed="true"] .txt b{color:var(--muted-2);text-decoration:line-through;text-decoration-thickness:1px}
-  .check .txt span{display:block;font-size:10.5px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.45}
-
   /* ── routine ── */
   .routine{display:flex;flex-direction:column;gap:8px}
   .rt{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--card-2);border:1px solid var(--line-soft)}
@@ -476,7 +461,7 @@
             <span class="emoji">📝</span>
             <span class="txt">
               <span class="name">메모</span>
-              <span class="desc">브리핑 3회 · 대기 4건</span>
+              <span class="desc">브리핑 3회 · 루틴 7개 가동</span>
             </span>
             <span class="go">›</span>
           </button>
@@ -1058,11 +1043,12 @@
 
       <div class="card hero">
         <div class="eyebrow">MEMO ROOM</div>
-        <h2>오늘의 루틴 <b>3번</b><br>대기 <b>4건</b></h2>
-        <p class="sub">브리핑은 정해진 시간에 챙겨 오고, 대기 건은 하나씩 지워 갈게요.</p>
+        <h2>오늘의 루틴 <b>3번</b><br>정해진 시간에 챙겨요</h2>
+        <p class="sub">브리핑 3회와 듀오링고·위버스·1372 루틴이 돌아가고 있어요.</p>
         <div class="chips">
           <span class="chip g"><i></i>브리핑 3회</span>
-          <span class="chip a"><i></i>대기 4건</span>
+          <span class="chip a"><i></i>듀오링고 매일</span>
+          <span class="chip p"><i></i>1372 08·16시</span>
         </div>
       </div>
 
@@ -1080,28 +1066,15 @@
 
       <div class="card">
         <div class="card-head">
-          <div class="eyebrow">대기 건</div>
-          <div class="head-note">눌러서 체크</div>
+          <div class="eyebrow">수시 루틴</div>
+          <div class="head-note">돌아가는 중</div>
         </div>
-        <div id="todo-list">
-          <button class="check" aria-pressed="false">
-            <span class="box" aria-hidden="true">✓</span>
-            <span class="txt"><b>쿠팡 앱 리뷰 캡처</b><span>작성 가능 목록 캡처를 받으면 문구를 써 드려요</span></span>
-          </button>
-          <button class="check" aria-pressed="false">
-            <span class="box" aria-hidden="true">✓</span>
-            <span class="txt"><b>무신사 팔찌 50501 폰 앱 신청</b><span>11-30 마감 · 웹은 앱 전용으로 막혀 있어요</span></span>
-          </button>
-          <button class="check" aria-pressed="false">
-            <span class="box" aria-hidden="true">✓</span>
-            <span class="txt"><b>트립닷컴 항공권 환불</b><span>예약번호와 로그인 방식만 알려주시면 진행해요</span></span>
-          </button>
-          <button class="check" aria-pressed="false">
-            <span class="box" aria-hidden="true">✓</span>
-            <span class="txt"><b>지인 차단 확인</b><span>차단 상태인지 한 번 확인해 주세요</span></span>
-          </button>
+        <div class="routine">
+          <div class="rt"><div class="em">🦉</div><div class="h">평일</div><div class="sp"></div><div class="nm">듀오링고 3시간 간격</div></div>
+          <div class="rt"><div class="em">🌞</div><div class="h">주말</div><div class="sp"></div><div class="nm">듀오링고 30분 간격</div></div>
+          <div class="rt"><div class="em">🧸</div><div class="h">10분</div><div class="sp"></div><div class="nm">위버스 키링 재입고 감시</div></div>
+          <div class="rt"><div class="em">⚖️</div><div class="h">08·16</div><div class="sp"></div><div class="nm">1372 목록 점검</div></div>
         </div>
-        <p class="note">체크는 이 화면에서만 표시돼요 · 새로고침하면 풀려요.</p>
       </div>
 
       <p class="foot">다실님 전용 · 꿍이 본부<br>2026.11.29 16:25 기준</p>
@@ -1189,13 +1162,6 @@
   tick();
   setInterval(tick, 1000);
 
-  // 메모 체크 토글
-  Array.prototype.slice.call(document.querySelectorAll('.check')).forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var on = btn.getAttribute('aria-pressed') === 'true';
-      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
-    });
-  });
 })();
 </script>
 </body>
