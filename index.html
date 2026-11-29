@@ -1629,6 +1629,11 @@
     }
 
     function scrollBottom() { feed.scrollTop = feed.scrollHeight; }
+    function scrollBottomSoon() {
+      window.requestAnimationFrame(scrollBottom);
+      window.setTimeout(scrollBottom, 80);
+      window.setTimeout(scrollBottom, 320);
+    }
 
     function renderAll() {
       feed.innerHTML = '';
@@ -1636,10 +1641,11 @@
       scrollBottom();
     }
     renderAll();
-    window.setTimeout(scrollBottom, 120);
+    scrollBottomSoon();
+    window.addEventListener('load', scrollBottomSoon);
 
     Array.prototype.slice.call(document.querySelectorAll('[data-tab="mailbox"],[data-goto="mailbox"]')).forEach(function (el) {
-      el.addEventListener('click', function () { window.setTimeout(scrollBottom, 90); });
+      el.addEventListener('click', scrollBottomSoon);
     });
 
     function appendMsg(m) {
@@ -1787,7 +1793,7 @@
       showBubble(k, pickLine(k), true);
     }, 7000);
 
-    if (location.hash === '#mailbox') { showTab('mailbox'); window.setTimeout(scrollBottom, 150); }
+    if (location.hash === '#mailbox') { showTab('mailbox'); scrollBottomSoon(); }
   })();
 
 })();
