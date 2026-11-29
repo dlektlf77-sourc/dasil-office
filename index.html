@@ -321,6 +321,58 @@
   .rt .sp{flex:1 1 auto}
   .rt .em{font-size:14px}
 
+
+  /* ── 체험단 플랫폼 칸 (카카오 / 네이버 / 무신사) ── */
+  .plats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:11px}
+  .plat{
+    appearance:none;font:inherit;text-align:left;cursor:pointer;min-width:0;
+    background:var(--card);border:1.5px solid var(--line);border-radius:17px;
+    padding:11px 10px 10px;box-shadow:var(--shadow-sm);
+    display:flex;flex-direction:column;gap:4px;
+    transition:transform .12s ease,border-color .16s ease,box-shadow .16s ease;
+  }
+  .plat:active{transform:scale(.97)}
+  .plat[aria-selected="true"]{border-color:#2E2823;box-shadow:0 9px 20px rgba(46,40,35,.17)}
+  .plat .pn{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;letter-spacing:-0.03em;white-space:nowrap;color:var(--ink-2)}
+  .plat .pn i{width:7px;height:7px;border-radius:50%;display:block;flex:0 0 auto}
+  .plat.k .pn i{background:#EFBE3F}
+  .plat.n .pn i{background:#5FA57B}
+  .plat.m .pn i{background:#2E2823}
+  .plat .pv{font-size:22px;font-weight:800;line-height:1.05;letter-spacing:-0.04em}
+  .plat .pv small{font-size:9.5px;font-weight:800;color:var(--muted);margin-left:1px;letter-spacing:0}
+  .plat .pm{font-size:8.8px;font-weight:700;color:var(--muted);line-height:1.5;letter-spacing:-0.015em}
+
+  .ptabs{display:flex;gap:4px;padding:4px;margin-bottom:12px;
+    background:var(--card-2);border:1px solid var(--line-soft);border-radius:15px}
+  .ptab{flex:1 1 0;min-width:0;appearance:none;border:0;background:transparent;font:inherit;
+    font-size:10.8px;font-weight:800;letter-spacing:-0.03em;color:var(--muted);
+    padding:9px 2px;border-radius:11px;cursor:pointer;white-space:nowrap;
+    transition:background .16s ease,color .16s ease,box-shadow .16s ease}
+  .ptab[aria-selected="true"]{background:#2E2823;color:#FFF8EC;box-shadow:0 5px 12px rgba(46,40,35,.2)}
+
+  .ppane{display:none}
+  .ppane.active{display:block;animation:fade .22s ease both}
+
+  .phead{position:relative;overflow:hidden;padding-left:20px}
+  .phead::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px}
+  .phead.k::before{background:linear-gradient(#F7D472,#E9B23A)}
+  .phead.n::before{background:linear-gradient(#93C9A8,#5FA57B)}
+  .phead.m::before{background:linear-gradient(#7A7166,#2E2823)}
+  .prow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+  .pname{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;
+    font-size:12px;font-weight:800;letter-spacing:-0.02em}
+  .pname.k{background:#FBF1D0;color:#8A6A12}
+  .pname.n{background:var(--green-soft);color:#3E7A57}
+  .pname.m{background:#EEE9E2;color:#3A322B}
+  .ptag{font-size:9px;font-weight:800;color:var(--muted);background:#F1ECE3;
+    border-radius:999px;padding:3px 7px;letter-spacing:-0.01em}
+  .crit{margin:0;font-size:10.5px;font-weight:700;color:var(--ink-2);line-height:1.55;letter-spacing:-0.012em}
+  .mini3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:11px}
+  .mini3 div{background:var(--card-2);border:1px solid var(--line-soft);border-radius:13px;
+    padding:8px 4px;text-align:center}
+  .mini3 b{display:block;font-size:17px;font-weight:800;letter-spacing:-0.03em;line-height:1.15}
+  .mini3 span{display:block;font-size:8.8px;font-weight:800;color:var(--muted);margin-top:2px;letter-spacing:-0.02em}
+
   .foot{margin:18px 4px 0;text-align:center;font-size:10px;color:var(--muted-2);font-weight:600;line-height:1.6}
   .divider{height:1px;background:var(--line-soft);margin:12px 0}
   .note{font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.55;margin-top:9px}
@@ -392,7 +444,7 @@
             <span class="emoji">🌸</span>
             <span class="txt">
               <span class="name">체험단</span>
-              <span class="desc">카카오 87 · 네이버 22 · 내일 발표 3건</span>
+              <span class="desc">카카오 87 · 네이버 22 · 무신사 20</span>
             </span>
             <span class="go">›</span>
           </button>
@@ -439,158 +491,356 @@
 
       <div class="card hero">
         <div class="eyebrow">TRIAL ROOM</div>
-        <h2>체험단 <b>87 + 22</b>건<br>접수해 두었어요</h2>
-        <p class="sub">카카오 49,990원 미만 · 네이버 무료체험 · 남성용 제외</p>
+        <h2>체험단 <b>129건</b>을<br>플랫폼별로 나눠 뒀어요</h2>
+        <p class="sub">카카오 · 네이버 · 무신사 칸을 누르면 그 플랫폼만 열려요.</p>
         <div class="chips">
-          <span class="chip g"><i></i>오늘 5건 접수 완료</span>
-          <span class="chip a"><i></i>내일 발표 3건</span>
+          <span class="chip a"><i></i>카카오 87</span>
+          <span class="chip g"><i></i>네이버 22</span>
+          <span class="chip p"><i></i>무신사 20</span>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-head">
-          <div class="eyebrow">누적 현황</div>
-          <div class="head-note">11.29</div>
-        </div>
-        <div class="stats">
-          <div class="stat">
-            <div class="k">카카오 선물하기</div>
-            <div class="v">87<small>건</small></div>
-            <div class="m">응모중 38 · 선정중 8<br>미당첨 41</div>
-          </div>
-          <div class="stat">
-            <div class="k">네이버 무료체험</div>
-            <div class="v">22<small>건</small></div>
-            <div class="m">당첨 1 · 대기 9<br>미당첨 12</div>
-          </div>
-        </div>
+      <div class="plats" role="group" aria-label="플랫폼별 현황">
+        <button class="plat k" data-plat="kakao" aria-selected="true">
+          <span class="pn"><i></i>카카오</span>
+          <span class="pv">87<small>건</small></span>
+          <span class="pm">진행 46 · 당첨 0<br>미당첨 41</span>
+        </button>
+        <button class="plat n" data-plat="naver" aria-selected="false">
+          <span class="pn"><i></i>네이버</span>
+          <span class="pv">22<small>건</small></span>
+          <span class="pm">대기 9 · 당첨 1<br>미당첨 12</span>
+        </button>
+        <button class="plat m" data-plat="musinsa" aria-selected="false">
+          <span class="pn"><i></i>무신사</span>
+          <span class="pv">20<small>건</small></span>
+          <span class="pm">대기 2 · 당첨 0<br>미당첨 18</span>
+        </button>
       </div>
 
-      <div class="card">
-        <div class="card-head">
-          <div class="eyebrow">오늘 접수 완료 · 5건</div>
-          <div class="head-note">카카오</div>
-        </div>
-        <div class="rows">
-          <div class="row">
-            <i class="dot"></i>
-            <div class="body">
-              <div class="t">마스마룰즈 스트링 파우치 <span class="tag p">포그 핑크</span></div>
-              <div class="s">24,500원 · 10명 모집</div>
-            </div>
-            <div class="when">12-07</div>
-          </div>
-          <div class="row">
-            <i class="dot"></i>
-            <div class="body">
-              <div class="t">수집미학 오 드 퍼퓸 10mL</div>
-              <div class="s">49,000원 · 에코포션 / For you</div>
-            </div>
-            <div class="when">12-09</div>
-          </div>
-          <div class="row">
-            <i class="dot"></i>
-            <div class="body">
-              <div class="t">레나에너지 도넛 무드등 <span class="tag p">스트로베리</span></div>
-              <div class="s">29,800원 · 키링 증정</div>
-            </div>
-            <div class="when">12-09</div>
-          </div>
-          <div class="row">
-            <i class="dot"></i>
-            <div class="body">
-              <div class="t">러쉬 샤워 젤리 <span class="tag p">스노우 페어리</span></div>
-              <div class="s">20,000원 · 홀리데이 리미티드</div>
-            </div>
-            <div class="when">12-07</div>
-          </div>
-          <div class="row">
-            <i class="dot"></i>
-            <div class="body">
-              <div class="t">애프터블로우 롤 온 퍼퓸 9ml <span class="tag p">퍼플 쿼츠</span></div>
-              <div class="s">16,900원 · 5명 모집</div>
-            </div>
-            <div class="when">12-07</div>
-          </div>
-        </div>
-        <p class="note">모두 위시 담기 + 기본 배송지로 접수 · 신청한 체험단에서 ‘응모 진행중’ 확인</p>
+      <div class="ptabs" role="tablist" aria-label="플랫폼 선택">
+        <button class="ptab" role="tab" data-plat="kakao" aria-selected="true">카카오 선물하기</button>
+        <button class="ptab" role="tab" data-plat="naver" aria-selected="false">네이버 스토어</button>
+        <button class="ptab" role="tab" data-plat="musinsa" aria-selected="false">무신사</button>
       </div>
 
-      <div class="card hl">
-        <div class="card-head" style="margin-bottom:8px">
-          <div class="eyebrow" style="color:#B37E7A">후기 마감 · D-6</div>
-          <div class="head-note" style="color:#B37E7A">12-05까지</div>
-        </div>
-        <div style="display:flex;gap:12px;align-items:center">
-          <div class="dday">D-6</div>
-          <div style="min-width:0">
-            <p class="big">닥터시드 스크럽 샴푸</p>
-            <p class="sub">11-30 발송 · 12-01 도착 예정<br>스마트스토어 리뷰 + 인스타 <span class="mono">@d********</span></p>
-          </div>
-        </div>
-        <div class="kv">
-          <span>0원 주문 <b class="mono">20261128********</b></span>
-          <span>사진 5장 · 100자 이상</span>
-          <span>@dr.seed_official 태그</span>
-        </div>
-      </div>
+      <!-- ── 카카오 선물하기 ── -->
+      <div class="ppane active" id="plat-kakao" role="tabpanel" aria-label="카카오 선물하기">
 
-      <div class="card">
-        <div class="card-head">
-          <div class="eyebrow">다가오는 발표</div>
-          <div class="head-note">앞으로 10일</div>
+        <div class="card phead k">
+          <div class="card-head" style="margin-bottom:8px">
+            <div class="eyebrow">PLATFORM 01</div>
+            <div class="head-note">누적 87건</div>
+          </div>
+          <div class="prow">
+            <span class="pname k">카카오 선물하기</span>
+            <span class="ptag">진행 중</span>
+          </div>
+          <p class="crit">49,990원 미만 · 남성 타깃 제외 · 분홍 / 로즈골드 / 이니셜 D<br>모집 476건 중 후보 363건 · 오늘 신규 50건(전부 12-06 마감)</p>
+          <div class="mini3">
+            <div><b>46</b><span>응모·선정중</span></div>
+            <div><b>0</b><span>당첨</span></div>
+            <div><b>41</b><span>미당첨</span></div>
+          </div>
+          <p class="note">위시 친구공개로 담기 → 신청서 → 기본 배송지로 접수해요.</p>
         </div>
-        <div class="tl">
-          <div class="tl-item on">
-            <div class="d">11-30</div><div class="line"></div>
-            <div class="c">롬앤 · 무신사 2건<span>카카오 하트 글래스팅 밤 · PDRN 리쥬 / 비비와이비</span></div>
-          </div>
-          <div class="tl-item">
-            <div class="d">12-02</div><div class="line"></div>
-            <div class="c">닥터올가 · 닥터펩티 2종<span>네이버 무료체험</span></div>
-          </div>
-          <div class="tl-item">
-            <div class="d">12-03</div><div class="line"></div>
-            <div class="c">후르디아 · 닥터시드<span>네이버 2건</span></div>
-          </div>
-          <div class="tl-item">
-            <div class="d">12-04</div><div class="line"></div>
-            <div class="c">아누아 다크스팟 세럼 마스크<span>네이버 15:00</span></div>
-          </div>
-          <div class="tl-item">
-            <div class="d">12-07~09</div><div class="line"></div>
-            <div class="c">카카오 10건 · 네이버 2건<span>마스마룰즈·러쉬·수집미학·도넛 무드등 등</span></div>
-          </div>
-        </div>
-      </div>
 
-      <div class="card">
-        <div class="card-head">
-          <div class="eyebrow">마감 임박</div>
-          <div class="head-note">11-30</div>
-        </div>
-        <div class="rows">
-          <div class="row">
-            <i class="dot a"></i>
-            <div class="body">
-              <div class="t">무신사 아이엠제이 아몬드 체인 팔찌</div>
-              <div class="s">이벤트 <span class="mono">50501</span> · FREE 단일 · 앱 전용</div>
+        <div class="card">
+          <div class="card-head">
+            <div class="eyebrow">오늘 접수 완료 · 5건</div>
+            <div class="head-note">11.29</div>
+          </div>
+          <div class="rows">
+            <div class="row">
+              <i class="dot"></i>
+              <div class="body">
+                <div class="t">마스마룰즈 스트링 파우치 퍼 레오파드 <span class="tag p">포그 핑크</span></div>
+                <div class="s">24,500원 · 10명 모집 · 1,950명 지원</div>
+              </div>
+              <div class="when">12-07</div>
             </div>
-            <div class="when"><span class="tag a">D-1</span></div>
-          </div>
-          <div class="row">
-            <i class="dot a"></i>
-            <div class="body">
-              <div class="t">네이버 마이녹셀 앰플</div>
-              <div class="s">무료체험 · 웹 접수 가능</div>
+            <div class="row">
+              <i class="dot"></i>
+              <div class="body">
+                <div class="t">수집미학 오 드 퍼퓸 10mL</div>
+                <div class="s">49,000원 · 에코포션 / For you</div>
+              </div>
+              <div class="when">12-09</div>
             </div>
-            <div class="when"><span class="tag a">D-1</span></div>
+            <div class="row">
+              <i class="dot"></i>
+              <div class="body">
+                <div class="t">레나에너지 미니 글레이즈 도넛 무드등 <span class="tag p">스트로베리</span></div>
+                <div class="s">29,800원 · 키링 증정 · 5명 모집</div>
+              </div>
+              <div class="when">12-09</div>
+            </div>
+            <div class="row">
+              <i class="dot"></i>
+              <div class="body">
+                <div class="t">러쉬 샤워 젤리 <span class="tag p">스노우 페어리</span></div>
+                <div class="s">20,000원 · 홀리데이 리미티드 · 10명 모집</div>
+              </div>
+              <div class="when">12-07</div>
+            </div>
+            <div class="row">
+              <i class="dot"></i>
+              <div class="body">
+                <div class="t">애프터블로우 오브제 롤 온 퍼퓸 9ml <span class="tag p">퍼플 쿼츠</span></div>
+                <div class="s">16,900원 · 5명 모집 · 1,372명 지원</div>
+              </div>
+              <div class="when">12-07</div>
+            </div>
+          </div>
+          <p class="note">5건 모두 5만 원 미만 · 신청한 체험단에서 ‘응모 진행중’ 확인</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="eyebrow">다가오는 발표</div>
+            <div class="head-note">카카오만</div>
+          </div>
+          <div class="tl">
+            <div class="tl-item on">
+              <div class="d">11-30</div><div class="line"></div>
+              <div class="c">롬앤 하트 글래스팅 멜팅 밤<span>22 베어 하트 / N02 바인 누드 · 1건</span></div>
+            </div>
+            <div class="tl-item">
+              <div class="d">12-01</div><div class="line"></div>
+              <div class="c">마크니 · 어노브 · 베흐트 외 5건<span>가방·퍼퓸·귀걸이·다잉백·보조배터리</span></div>
+            </div>
+            <div class="tl-item">
+              <div class="d">12-02</div><div class="line"></div>
+              <div class="c">메디힐 · 에이센트 · 이에르로르 외 7건<span>토너패드·디퓨저·목걸이·클렌저</span></div>
+            </div>
+            <div class="tl-item">
+              <div class="d">12-07</div><div class="line"></div>
+              <div class="c">마스마룰즈 · 러쉬 · 애프터블로우 외 5건<span>오늘 접수분 다수가 여기서 발표돼요</span></div>
+            </div>
+            <div class="tl-item">
+              <div class="d">12-09</div><div class="line"></div>
+              <div class="c">도넛 무드등 · 수집미학 · 플루 바디스크럽<span>3건</span></div>
+            </div>
           </div>
         </div>
-        <p class="note">무신사는 웹 접수가 앱 전용으로 막혀 있어 폰 앱에서 직접 신청이 필요해요.</p>
+
+        <p class="foot">카카오는 49,990원 미만만 담아요 · 당첨 시 알림톡으로 와요</p>
       </div>
 
-      <p class="foot">카카오는 49,990원 미만 · 무신사는 49,900원 미만만 담아요</p>
+      <!-- ── 네이버 스토어 ── -->
+      <div class="ppane" id="plat-naver" role="tabpanel" aria-label="네이버 스토어">
+
+        <div class="card phead n">
+          <div class="card-head" style="margin-bottom:8px">
+            <div class="eyebrow">PLATFORM 02</div>
+            <div class="head-note">누적 22건</div>
+          </div>
+          <div class="prow">
+            <span class="pname n">네이버 스토어</span>
+            <span class="ptag">당첨 1</span>
+          </div>
+          <p class="crit">무료체험 0원 · 알림받기 + 찜 + 댓글 3종 미션<br>남성용 제외 · 11-29 00:19 이후 새 캠페인 0건</p>
+          <div class="mini3">
+            <div><b>9</b><span>발표 대기</span></div>
+            <div><b>1</b><span>당첨</span></div>
+            <div><b>12</b><span>미당첨</span></div>
+          </div>
+          <p class="note">영수증 캡차는 기획전 입장 때만 걸려요 · 마이쇼핑 무료체험은 바로 열려요.</p>
+        </div>
+
+        <div class="card hl">
+          <div class="card-head" style="margin-bottom:8px">
+            <div class="eyebrow" style="color:#B37E7A">후기 마감 · D-6</div>
+            <div class="head-note" style="color:#B37E7A">12-05까지</div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="dday">D-6</div>
+            <div style="min-width:0">
+              <p class="big">닥터시드 스크럽 샴푸</p>
+              <p class="sub">11-30 발송 · 12-01 도착 예정<br>스마트스토어 리뷰 + 인스타 <span class="mono">@d********</span></p>
+            </div>
+          </div>
+          <div class="kv">
+            <span>0원 주문 <b class="mono">20261128********</b></span>
+            <span>사진 5장 · 100자 이상</span>
+            <span>@dr.seed_official 태그</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="eyebrow">오늘 접수 완료 · 3건</div>
+            <div class="head-note">11.29 새벽</div>
+          </div>
+          <div class="rows">
+            <div class="row">
+              <i class="dot"></i>
+              <div class="body">
+                <div class="t">이스프렌 매직언더암솔루션 20g</div>
+                <div class="s">14,000원 · 50명 모집 · 발표 10:00</div>
+              </div>
+              <div class="when">12-07</div>
+            </div>
+            <div class="row">
+              <i class="dot"></i>
+              <div class="body">
+                <div class="t">아누아 다크스팟 세럼 마스크 10매입</div>
+                <div class="s">40,000원 · 100명 모집 · 발표 15:00</div>
+              </div>
+              <div class="when">12-04</div>
+            </div>
+            <div class="row">
+              <i class="dot"></i>
+              <div class="body">
+                <div class="t">산다화 비타민C 화이트닝 토너패드 80매</div>
+                <div class="s">24,000원 · 10명 모집 · 발표 12:00</div>
+              </div>
+              <div class="when">12-07</div>
+            </div>
+          </div>
+          <p class="note">이스프렌은 인스타 <b>@isfren_official</b> 팔로우까지 해야 미션이 끝나요.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="eyebrow">다가오는 발표</div>
+            <div class="head-note">네이버만</div>
+          </div>
+          <div class="tl">
+            <div class="tl-item on">
+              <div class="d">12-02</div><div class="line"></div>
+              <div class="c">닥터올가 · 닥터펩티 3건<span>10:00 베리어 플루이드 · 11:00 펩티드 세럼 2종</span></div>
+            </div>
+            <div class="tl-item">
+              <div class="d">12-03</div><div class="line"></div>
+              <div class="c">후르디아 · 닥터시드 2건<span>09:00 레티날 마스크 · 18:00 샴푸(별도 캠페인)</span></div>
+            </div>
+            <div class="tl-item">
+              <div class="d">12-04</div><div class="line"></div>
+              <div class="c">아누아 다크스팟 세럼 마스크<span>15:00 발표 · 후기 12-13까지</span></div>
+            </div>
+            <div class="tl-item">
+              <div class="d">12-07</div><div class="line"></div>
+              <div class="c">이스프렌 · 산다화 · 과일나라<span>10:00 · 12:00 · 17:00</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="eyebrow">마감 임박</div>
+            <div class="head-note">11-30 23:59</div>
+          </div>
+          <div class="rows">
+            <div class="row">
+              <i class="dot a"></i>
+              <div class="body">
+                <div class="t">네이버 마이녹셀 앰플</div>
+                <div class="s">무료체험 · 웹 접수 가능 · 마감 하루 전</div>
+              </div>
+              <div class="when"><span class="tag a">D-1</span></div>
+            </div>
+          </div>
+          <p class="note">이어서 피호두 12-05 · 도품란 12-08 마감이 남아 있어요.</p>
+        </div>
+
+        <p class="foot">네이버는 0원 무료체험만 담아요 · 당첨 시 7일 안에 0원 주문</p>
+      </div>
+
+      <!-- ── 무신사 ── -->
+      <div class="ppane" id="plat-musinsa" role="tabpanel" aria-label="무신사">
+
+        <div class="card phead m">
+          <div class="card-head" style="margin-bottom:8px">
+            <div class="eyebrow">PLATFORM 03</div>
+            <div class="head-note">누적 20건</div>
+          </div>
+          <div class="prow">
+            <span class="pname m">무신사</span>
+            <span class="ptag">확인 차단</span>
+          </div>
+          <p class="crit">49,900원 미만 · 여성 / 공용만 · 남성전용 제외<br>11-26부터 웹 활동 내역이 막혀(403) 폰 앱에서 확인 중</p>
+          <div class="mini3">
+            <div><b>2</b><span>발표 대기</span></div>
+            <div><b>0</b><span>당첨</span></div>
+            <div><b>18</b><span>미당첨</span></div>
+          </div>
+          <p class="note">아래 건수는 마지막으로 확인된 11-25 기준 · 기록 확인분 20건이에요.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="eyebrow">내일 발표 · 2건</div>
+            <div class="head-note">11.30</div>
+          </div>
+          <div class="rows">
+            <div class="row">
+              <i class="dot a"></i>
+              <div class="body">
+                <div class="t">닥터엘시아 PDRN 리쥬5000 크림</div>
+                <div class="s">11-22 접수 · 발송 12-02 · 후기 12-04~12-18</div>
+              </div>
+              <div class="when">11-30</div>
+            </div>
+            <div class="row">
+              <i class="dot a"></i>
+              <div class="body">
+                <div class="t">비비와이비 바리아 리버시블 숄더백</div>
+                <div class="s">블랙 단일 · 발송 12-02 · 후기 12-04~12-18</div>
+              </div>
+              <div class="when">11-30</div>
+            </div>
+          </div>
+          <p class="note">웹이 막혀 있어 발표 확인은 폰 앱 체험단 활동에서 해 주세요.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="eyebrow">마감 임박</div>
+            <div class="head-note">11-30</div>
+          </div>
+          <div class="rows">
+            <div class="row">
+              <i class="dot a"></i>
+              <div class="body">
+                <div class="t">아이엠제이 아몬드 체인 팔찌</div>
+                <div class="s">이벤트 <span class="mono">50501</span> · FREE 단일 · 앱 전용</div>
+              </div>
+              <div class="when"><span class="tag a">D-1</span></div>
+            </div>
+          </div>
+          <p class="note">무신사는 앱 전용으로 막힌 캠페인이 있어 폰에서 직접 신청해야 해요.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="eyebrow">최근 결과</div>
+            <div class="head-note">확인된 것만</div>
+          </div>
+          <div class="rows">
+            <div class="row">
+              <i class="dot"></i>
+              <div class="body">
+                <div class="t">닥터엘시아 2종 · 누아트 호보 숄더백 <span class="tag n">미당첨</span></div>
+                <div class="s">11-24 발표 3건 · 가방은 13,178명 중 5명 모집</div>
+              </div>
+              <div class="when">11-24</div>
+            </div>
+            <div class="row">
+              <i class="dot"></i>
+              <div class="body">
+                <div class="t">11-25 발표 3건 <span class="tag n">미당첨</span></div>
+                <div class="s">누아트 소프트 터치 장갑 포함 · 전원 미당첨 종료</div>
+              </div>
+              <div class="when">11-25</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="foot">무신사는 49,900원 미만만 담아요 · 제세공과금 없음</p>
+      </div>
+
+      <p class="foot" style="margin-top:4px">체험단실 · 카카오 · 네이버 · 무신사 칸 분리<br>2026.11.29 16:25 기준</p>
     </section>
 
     <!-- ══════════ 듀오링고 ══════════ -->
@@ -775,7 +1025,7 @@
           </div>
           <div class="tl-item on">
             <div class="d">11-17</div><div class="line"></div>
-            <div class="c">피해처리 전환 · 담당 상담원 배정<span>070-4167-4557 문자 수신</span></div>
+            <div class="c">피해처리 전환 · 담당 상담원 배정<span>070-****-4557 문자 수신</span></div>
           </div>
           <div class="tl-item on">
             <div class="d">11-20~</div><div class="line"></div>
@@ -903,6 +1153,20 @@
     el.addEventListener('click', function () {
       showTab(el.getAttribute('data-goto'));
     });
+  });
+
+  // 체험단 플랫폼 전환 (카카오 / 네이버 / 무신사)
+  var platBtns = Array.prototype.slice.call(document.querySelectorAll('.plat'));
+  var ptabs = Array.prototype.slice.call(document.querySelectorAll('.ptab'));
+  var ppanes = Array.prototype.slice.call(document.querySelectorAll('.ppane'));
+  function showPlat(key) {
+    ppanes.forEach(function (p) { p.classList.toggle('active', p.id === 'plat-' + key); });
+    platBtns.concat(ptabs).forEach(function (b) {
+      b.setAttribute('aria-selected', b.getAttribute('data-plat') === key ? 'true' : 'false');
+    });
+  }
+  platBtns.concat(ptabs).forEach(function (b) {
+    b.addEventListener('click', function () { showPlat(b.getAttribute('data-plat')); });
   });
 
   // 리그 마감 카운트다운 (매일 19:00)
