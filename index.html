@@ -188,15 +188,24 @@
   .fx-badge{
     position:absolute;left:3.2%;top:3.8%;z-index:7;
     display:inline-flex;align-items:center;gap:5px;
-    padding:4px 8px 4px 7px;border-radius:999px;
+    padding:4px 8px 4px 7px;border-radius:999px;border:0;
     background:rgba(46,40,35,.84);color:#FFF6E9;
-    font-size:9.5px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;
+    font-family:inherit;font-size:9.5px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;
     box-shadow:0 4px 10px rgba(46,40,35,.22);
+    pointer-events:auto;cursor:pointer;transition:background .2s ease;
   }
   .fx-badge i{
     width:5px;height:5px;border-radius:50%;background:#8BE0A7;display:block;
     animation:badgeDot 1.9s ease-in-out infinite;
   }
+  .fx-badge.is-resting{background:rgba(92,82,72,.86)}
+  .fx-badge.is-resting i{background:#F6BD60;animation:none;box-shadow:none;opacity:1}
+  .map-wrap.is-resting .fx-keys,
+  .map-wrap.is-resting .fx-screen{opacity:.35}
+  .map-wrap.is-resting .fx-keys i,
+  .map-wrap.is-resting .fx-keys::before,
+  .map-wrap.is-resting .kk-f2,
+  .map-wrap.is-resting .kk-f3{animation:none !important;opacity:0 !important}
   @keyframes badgeDot{
     0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(139,224,167,.55)}
     55%{opacity:.5;box-shadow:0 0 0 3px rgba(139,224,167,0)}
@@ -802,7 +811,7 @@
               <span class="t">🦉 듀오링고 1위 수성 중</span>
               <span class="dots"><i></i><i></i><i></i></span>
             </div>
-            <div class="fx-badge"><i></i>꿍이 열일 중</div>
+            <button type="button" class="fx-badge" id="kkungiStatusBadge" aria-label="꿍이 한도 상태 전환"><i></i><span class="st">꿍이 열일 중</span></button>
           </div>
           <button class="pin" style="left:15%;top:55%" data-goto="trial" aria-label="체험단 파트 열기"><span>🌸</span>체험단</button>
           <button class="pin" style="left:61%;top:30.5%" data-goto="weverse" aria-label="위버스 파트 열기"><span>🧸</span>위버스</button>
@@ -2252,27 +2261,73 @@
     else if (hashTab === 'duo') { showTab('duo'); }
   })();
 
-  /* ── 오피스 지도 · 꿍이 작업 말풍선 순환 (가벼운 타이머 1개) ── */
+  /* ── 오피스 지도 · 꿍이 상태 배지(한도 있을 때 열일 중 / 없을 때 쉬는 중) + 말풍선 순환 ── */
   (function () {
     try {
+      var DEFAULT_CREDIT_ACTIVE = true;
+      var STATUS_VER = '20261130_1900';
+      var badge = document.getElementById('kkungiStatusBadge');
+      var badgeTxt = badge ? badge.querySelector('.st') : null;
+      var mapWrap = badge ? badge.closest('.map-wrap') : null;
       var bub = document.getElementById('kkungiBubble');
       var txt = bub ? bub.querySelector('.t') : null;
-      if (!bub || !txt) { return; }
-      var msgs = [
+
+      var activeMsgs = [
         '🦉 듀오링고 1위 수성 중',
         '🌸 체험단 확인 중',
         '🧸 키링 재입고 감시 중',
         '⚖️ 1372 점검 대기 중',
         '💻 본부 정리 중'
       ];
+      var restingMsgs = [
+        '☕ 한도 소진 · 쉬는 중',
+        '💤 한도 채워지면 바로 올게요'
+      ];
+
+      var isResting = !DEFAULT_CREDIT_ACTIVE;
+      try {
+        var saved = localStorage.getItem('dasil_kkungi_resting_' + STATUS_VER);
+        if (saved === '1') { isResting = true; }
+        else if (saved === '0') { isResting = false; }
+      } catch (e) {}
+
+      var i = 0;
+      function applyStatus() {
+        var msgs = isResting ? restingMsgs : activeMsgs;
+        if (badge && badgeTxt) {
+          badge.classList.toggle('is-resting', isResting);
+          badgeTxt.textContent = isResting ? '쉬는 중' : '꿍이 열일 중';
+        }
+        if (mapWrap) {
+          mapWrap.classList.toggle('is-resting', isResting);
+        }
+        if (txt) {
+          i = 0;
+          txt.textContent = msgs[0];
+        }
+      }
+      applyStatus();
+
+      if (badge) {
+        badge.addEventListener('click', function (e) {
+          e.stopPropagation();
+          isResting = !isResting;
+          try {
+            localStorage.setItem('dasil_kkungi_resting_' + STATUS_VER, isResting ? '1' : '0');
+          } catch (err) {}
+          applyStatus();
+        });
+      }
+
+      if (!bub || !txt) { return; }
       var slow = false;
       try {
         slow = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       } catch (e) {}
       if (slow) { return; }
-      var i = 0;
       window.setInterval(function () {
         try {
+          var msgs = isResting ? restingMsgs : activeMsgs;
           i = (i + 1) % msgs.length;
           txt.textContent = msgs[i];
           bub.classList.remove('swap');
