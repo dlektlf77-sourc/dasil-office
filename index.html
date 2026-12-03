@@ -1801,6 +1801,11 @@
 (function () {
   "use strict";
 
+  // 백엔드(/api/load)가 붙어 있으면 앱이 화면을 열 때 미리 넣어 주는 값이에요.
+  // 화면은 이 값을 그리지 않고, 백엔드가 살아 있는지만 표시해 둬요.
+  var boot = window.initialData || null;
+  document.documentElement.setAttribute('data-backend', boot ? 'on' : 'off');
+
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
   var panes = Array.prototype.slice.call(document.querySelectorAll('.pane'));
 
