@@ -957,7 +957,7 @@
         <div class="kv">
           <span>최종 2위 · 8,289 XP</span>
           <span>819일 연속 · 보석 1,169</span>
-          <span>리그 마감 19:00</span>
+          <span>새 주간 12-20 마감</span>
         </div>
         <p class="note">날씨 <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:underline"></a> Weather · 미세먼지 AirKorea(한국환경공단)</p>
       </div>
@@ -1210,7 +1210,7 @@
             <span class="emoji">🧸</span>
             <span class="txt">
               <span class="name">위버스</span>
-              <span class="desc">플러시 키링 품절 · TWIMI 4/12 구매가능</span>
+              <span class="desc">플러시 키링 품절 · TWIMI 4/14 구매가능</span>
             </span>
             <span class="go">›</span>
           </button>
@@ -1828,9 +1828,10 @@
 
       <div class="card">
         <div class="card-head">
-          <div class="eyebrow">다이아몬드 리그 · 새 주간</div>
-          <div class="head-note">3위 🦉</div>
+          <div class="eyebrow">다이아몬드 리그 · 12-13 마감</div>
+          <div class="head-note">최종 2위 🦉</div>
         </div>
+        <p class="note" style="margin:0 0 8px">18:47 라이브 표는 <b>3위</b>였고, 19:00 마감 집계에서 <b>최종 2위</b>로 완료됐어요 · 새 주간(12-20 19:00 마감)은 <b>0 XP</b>에서 시작했어요.</p>
         <div class="lb">
           <div class="lb-row">
             <div class="rk">1</div>
@@ -1906,7 +1907,7 @@
           </div>
           <div style="text-align:right">
             <div class="lab">평일 3시간 · 정시 학습</div>
-            <div class="tm" style="font-size:12px">3위 · 1위 -1,731 · 4위 +689</div>
+            <div class="tm" style="font-size:12px">최종 2위 · 새 주간 0 XP</div>
           </div>
         </div>
       </div>
@@ -2660,9 +2661,9 @@
       var base = new Date();
       base.setHours(18, 5, 0, 0);
       var plan = [
-        ['kkungi', '다실님, 12-13 아침 브리핑 준비됐어요 🐰 오늘은 리그 마감(19:00)이 있는 날이에요', 0],
-        ['ruby', '체험단 누적 127건 · 후보는 352건이에요! 오늘 발표는 0건이에요 🌸', 7],
-        ['owl', '819일 연속 스트릭! 리그는 8,289 XP로 3위예요. 4위와 689점 차로 앞서 있어요 🦉', 42],
+        ['kkungi', '다실님, 12-13 저녁 브리핑 올렸어요 🌇 리그는 최종 2위로 마감했어요!', 0],
+        ['ruby', '오늘 카카오 24건 신청 완료 · 발표는 0건이에요. 23:59 마감 대기가 4갈래 있어요 🌸', 7],
+        ['owl', '819일 연속 스트릭! 12-13 주간은 8,289 XP로 최종 2위예요. 새 주간은 0 XP부터 🦉', 42],
         ['toomi', '키링은 아직 품절이에요. 10분 감시 정상이에요 🧸', 47],
         ['heart', '1372는 조정 불성립 · 소비자원 신청서 검토중 · KB카드 1차 이의제기 진행 중이에요 💗', 53],
         ['claude', '우편함 탭 만드는 중이에요. 다실님 글이랑 비서들 말이 여기 다 모여요 ✨', 55],
@@ -2777,7 +2778,7 @@
         '응모는 다실님이 고르신 것만 접수할게요'
       ]},
       { who: 'owl', kw: ['듀오', '리그', 'xp', '스트릭', '학습', '영어', '일본어', '체스'], pool: [
-        '1위와 -1,986점 차예요. 3위이고 4위와는 434점 차예요 🦉',
+        '12-13 주간은 최종 2위로 마감했어요. 새 주간은 0 XP부터 시작이에요 🦉',
         '스트릭은 819일째! 끊기지 않게 챙길게요',
         'XP 더 올릴까요? 시간대 맞춰 알려드릴게요'
       ]},
@@ -3031,7 +3032,7 @@
   (function () {
     try {
       var DEFAULT_CREDIT_ACTIVE = true;
-      var STATUS_VER = '20261213_1901';
+      var STATUS_VER = '20261213_1900';
       var badge = document.getElementById('kkungiStatusBadge');
       var badgeTxt = badge ? badge.querySelector('.st') : null;
       var mapWrap = badge ? badge.closest('.map-wrap') : null;
@@ -3039,7 +3040,7 @@
       var txt = bub ? bub.querySelector('.t') : null;
 
       var activeMsgs = [
-        '🦉 듀오링고 3위 · 4위 +489',
+        '🦉 12-13 주간 최종 2위!',
         '🌸 체험단 확인 중',
         '🧸 키링 재입고 감시 중',
         '⚖️ 소비자원 검토 대기 중',
