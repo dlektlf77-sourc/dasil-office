@@ -795,6 +795,103 @@
   }
   .composer button:active{transform:scale(.97)}
 
+  /* ── 오늘의 점검 요약 (12.13 09:00) ── */
+  .chk{padding:0;overflow:hidden}
+  .chk>summary{
+    list-style:none;display:flex;align-items:center;gap:10px;
+    padding:14px 15px;cursor:pointer;
+  }
+  .chk>summary::-webkit-details-marker{display:none}
+  .chk>summary:focus-visible{outline:2px solid var(--pink-deep);outline-offset:-3px;border-radius:var(--radius)}
+  .chk-ic{
+    flex:0 0 auto;width:31px;height:31px;border-radius:10px;display:grid;place-items:center;
+    background:var(--pink-soft);border:1px solid #F4D7DD;font-size:14px;line-height:1;
+  }
+  .chk-tt{flex:1 1 auto;min-width:0}
+  .chk-tt b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.025em;line-height:1.3}
+  .chk-tt small{display:block;margin-top:2px;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+  .chk-ar{
+    flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+    background:var(--card-2);border:1px solid var(--line);font-size:10px;font-weight:800;color:var(--muted);
+    transition:transform .2s ease,background .2s ease,border-color .2s ease,color .2s ease;
+  }
+  .chk[open] .chk-ar{transform:rotate(180deg);background:var(--pink-soft);border-color:#F3C3CD;color:#B0566D}
+  .chk-body{padding:0 15px 15px;border-top:1px solid var(--line-soft)}
+  .chk-sec{margin-top:14px}
+  .chk-sec h3{
+    display:flex;align-items:center;gap:6px;margin:0 0 8px;
+    font-size:11.5px;font-weight:800;letter-spacing:-.015em;color:var(--ink);
+  }
+  .chk-sec h3 .n{
+    flex:0 0 auto;width:16px;height:16px;border-radius:5px;display:grid;place-items:center;
+    background:#2E2823;color:#FFF8EC;font-size:9px;font-weight:800;letter-spacing:0;
+  }
+  .chk-sec h3 small{margin-left:auto;font-size:9.5px;font-weight:700;color:var(--muted-2);letter-spacing:0}
+  .chk-li{
+    position:relative;margin:0;padding-left:10px;
+    font-size:11.5px;line-height:1.55;font-weight:600;color:var(--ink-2);letter-spacing:-.012em;word-break:keep-all;
+  }
+  .chk-li+.chk-li{margin-top:3px}
+  .chk-li::before{content:"";position:absolute;left:0;top:7px;width:3px;height:3px;border-radius:50%;background:#DCCBB2}
+  .chk-li b{font-weight:800}
+  .chk-li .mu{color:var(--muted);font-weight:700}
+  .chk-box{
+    margin-top:8px;padding:9px 10px 10px;border-radius:13px;
+    background:var(--card-2);border:1px solid var(--line-soft);
+  }
+  .chk-box .bt{font-size:9.5px;font-weight:800;letter-spacing:.07em;color:var(--muted-2);margin-bottom:5px}
+  .chk-num{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 7px}
+  .chk-num b{
+    padding:2px 7px;border-radius:999px;background:#FFFDF8;border:1px solid var(--line);
+    font-size:9.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em;
+  }
+  .chk-lab{margin:12px 0 0;font-size:9.5px;font-weight:800;letter-spacing:.07em;color:var(--muted-2)}
+  .chk-dd{display:flex;flex-wrap:wrap;gap:4px;margin:7px 0 0}
+  .chk-dd span{
+    display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:999px;
+    border:1px solid var(--line);background:var(--card-2);
+    font-size:9.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em;
+  }
+  .chk-dd span i{font-style:normal;font-size:8.5px;font-weight:800;color:var(--muted-2)}
+  .chk-dd span.hot{border-color:#F3C3CD;background:var(--pink-soft);color:#B0566D}
+  .chk-dd span.hot i{color:#C48494}
+  .chk-dd span.new{border-color:#C9E4D2;background:var(--green-soft);color:#3F7D5B}
+  .chk-dd span.new i{color:#6E9E83}
+  .chk-rows{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+  .chk-row{
+    display:flex;align-items:flex-start;gap:7px;padding:7px 8px;border-radius:11px;
+    background:var(--card-2);border:1px solid var(--line-soft);
+  }
+  .chk-row .no{
+    flex:0 0 auto;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;
+    background:#FFFDF8;border:1px solid var(--line);font-size:9px;font-weight:800;color:var(--muted);margin-top:1px;
+  }
+  .chk-row.d0 .no{background:var(--pink-soft);border-color:#F3C3CD;color:#B0566D}
+  .chk-row .nm{
+    flex:1 1 auto;min-width:0;font-size:11px;font-weight:800;line-height:1.4;
+    letter-spacing:-.015em;color:var(--ink);word-break:keep-all;
+  }
+  .chk-row .nm .tg{
+    display:inline-block;margin-left:3px;padding:1px 4px;border-radius:5px;vertical-align:1px;
+    background:#FFFDF8;border:1px solid var(--line);color:var(--muted);
+    font-size:8.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+  }
+  .chk-row.d0 .nm .tg{background:var(--pink-soft);border-color:#F3C3CD;color:#B0566D}
+  .chk-row.nw .nm .tg{background:var(--green-soft);border-color:#C9E4D2;color:#3F7D5B}
+  .chk-row .nm .ex{display:block;margin-top:2px;font-size:9.5px;font-weight:700;color:var(--muted-2);letter-spacing:-.01em}
+  .chk-row .rt{flex:0 0 auto;text-align:right;line-height:1.35;padding-top:1px}
+  .chk-row .rt b{display:block;font-size:10.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .chk-row .rt small{display:block;margin-top:1px;font-size:9px;font-weight:700;color:var(--muted-2);white-space:nowrap}
+  .chk-ok{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .chk-ok span{
+    padding:3px 7px;border-radius:999px;border:1px solid #C9E4D2;background:var(--green-soft);
+    font-size:9.5px;font-weight:800;color:#3F7D5B;letter-spacing:-.01em;
+  }
+  .chk-duo{display:flex;align-items:flex-end;gap:8px;margin:0 0 6px}
+  .chk-duo b{font-size:24px;font-weight:800;letter-spacing:-.045em;line-height:1}
+  .chk-duo span{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:-.01em;padding-bottom:2px}
+  .chk-foot{margin-top:13px;padding-top:10px;border-top:1px dashed var(--line);font-size:10px;font-weight:600;color:var(--muted-2);line-height:1.5}
+
 </style>
 </head>
 <body>
@@ -861,6 +958,168 @@
         </div>
         <p class="note">날씨 <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:underline"></a> Weather · 미세먼지 AirKorea(한국환경공단)</p>
       </div>
+
+      <details class="card chk" id="dailyCheck">
+        <summary>
+          <span class="chk-ic" aria-hidden="true">📄</span>
+          <span class="chk-tt">
+            <b>오늘의 점검 요약</b>
+            <small>12.13 09:00 · 발표 · 후보 352건 · 위버스 · 듀오링고</small>
+          </span>
+          <span class="chk-ar" aria-hidden="true">▾</span>
+        </summary>
+        <div class="chk-body">
+
+          <div class="chk-sec">
+            <h3><span class="n">1</span>발표 결과<small>오늘 0 · 내일 4</small></h3>
+            <div class="chk-box">
+              <div class="bt">카카오 선물하기 · 누적 127건</div>
+              <div class="chk-num"><b>응모 20</b><b>선정중 5</b><b>미당첨 102</b><b>당첨 0</b></div>
+              <p class="chk-li">오늘(12-13) 발표 <b>0건</b> · 내일(12-14) 예정 <b>4건</b> — 파우트 2in1 워치 충전기 · EMS 무선 손목 마사지기(감사카드 증정) · 벨벳바니 퍼퓸 핸드세럼 · 카카오프렌즈 프루티 맥세이프 카드지갑</p>
+              <p class="chk-li">미당첨 확정분은 친구공개 위시리스트에서 <b>전량 삭제 완료</b></p>
+            </div>
+            <div class="chk-box">
+              <div class="bt">네이버 MY 무료체험 · 누적 44건</div>
+              <p class="chk-li">오늘 발표 <b>0건</b> · 내일(12-14)은 <b>10:00</b> 제이엠솔루션 앰플 마스크 2건 · <b>12:00</b> 산다화 리포좀 스킨 소프너 · <b>16:00</b> 메종 드 위미에르</p>
+              <p class="chk-li"><b>이스프렌</b> 매직언더암솔루션 <span class="mu">(12-07 당첨)</span> — 쇼핑MY 확인 완료</p>
+              <p class="chk-li"><b>닥터시드</b> 샴푸 <span class="mu">(11-28 0원 주문)</span> — 12-04 후기 등록 완료 · 6개월 유지 정상 진행</p>
+            </div>
+          </div>
+
+          <div class="chk-sec">
+            <h3><span class="n">2</span>신규 후보<small>카카오 352건</small></h3>
+            <p class="chk-li">공개 API 전수 조회 → 품절·49,990원 이상·남성·키즈·기신청 제외 = <b>후보 352건</b></p>
+            <div class="chk-dd">
+              <span class="hot"><i>D-0</i>46</span>
+              <span><i>D-1</i>38</span>
+              <span><i>D-2</i>45</span>
+              <span><i>D-3</i>43</span>
+              <span><i>D-4</i>42</span>
+              <span><i>D-5</i>45</span>
+              <span><i>D-6</i>35</span>
+              <span class="new"><i>D-7</i>58</span>
+            </div>
+            <p class="chk-li" style="margin-top:6px"><span class="mu">D-0은 오늘 마감, D-7은 오늘 08:00 신규 오픈이에요.</span></p>
+
+            <div class="chk-lab">추천 대표 16종</div>
+            <div class="chk-rows">
+              <div class="chk-row d0">
+                <span class="no">1</span>
+                <span class="nm">[쥬디앤폴] 돌핀 테일 위시 탄생석 목걸이 (12월 터키석)<span class="tg">오늘 마감</span><span class="ex">발표 12-14 · 발송 12-16 이내 · 후기 12-31</span></span>
+                <span class="rt"><b>42,900원</b><small>5/6,023</small></span>
+              </div>
+              <div class="chk-row d0">
+                <span class="no">2</span>
+                <span class="nm">힌스 로 글로우 젤 틴트 (선물포장)<span class="tg">오늘 마감</span><span class="ex">발표 12-16 · 발송 12-18 · 후기 2027-01-02</span></span>
+                <span class="rt"><b>11,900원</b><small>15/8,994</small></span>
+              </div>
+              <div class="chk-row d0">
+                <span class="no">3</span>
+                <span class="nm">유리아쥬 스틱레브르 립케어&amp;컬러 듀오 홀리데이 세트<span class="tg">오늘 마감</span></span>
+                <span class="rt"><b>22,900원</b><small>10/10,040</small></span>
+              </div>
+              <div class="chk-row d0">
+                <span class="no">4</span>
+                <span class="nm">레나에너지 행운의 네잎클로버 구슬 무드등 (6종 택1)<span class="tg">오늘 마감</span></span>
+                <span class="rt"><b>9,400원</b><small>5/5,432</small></span>
+              </div>
+              <div class="chk-row">
+                <span class="no">5</span>
+                <span class="nm">트렌데코 [M] 2color 핑크 쁘띠 미니 하트 무드등<span class="tg">D-3 · 12-16</span></span>
+                <span class="rt"><b>8,900원</b><small>5/5,401</small></span>
+              </div>
+              <div class="chk-row">
+                <span class="no">6</span>
+                <span class="nm">저스트러버 카이아 하트 이어링/귀걸이<span class="tg">D-3 · 12-16</span></span>
+                <span class="rt"><b>33,900원</b><small>5/5,395</small></span>
+              </div>
+              <div class="chk-row">
+                <span class="no">7</span>
+                <span class="nm">롬브리앙 러블리 네크리스 시리즈 (4종 택1)<span class="tg">D-5 · 12-18</span></span>
+                <span class="rt"><b>37,000원</b><small>10/5,800</small></span>
+              </div>
+              <div class="chk-row">
+                <span class="no">8</span>
+                <span class="nm">마스마룰즈 홀리데이 파우치 2종 &amp; 진주리본 키링 세트<span class="tg">D-5 · 12-18</span></span>
+                <span class="rt"><b>39,900원</b><small>5/5,719</small></span>
+              </div>
+              <div class="chk-row">
+                <span class="no">9</span>
+                <span class="nm">파우치24 CCC 핑크 저자극 괄사 클렌징 바<span class="tg">D-6 · 12-19</span></span>
+                <span class="rt"><b>26,000원</b><small>10/3,280</small></span>
+              </div>
+              <div class="chk-row">
+                <span class="no">10</span>
+                <span class="nm">쥬디앤폴 컬러 스트라이프 머플러 — 코튼 핑크<span class="tg">D-6 · 12-19</span></span>
+                <span class="rt"><b>26,900원</b><small>5/3,761</small></span>
+              </div>
+              <div class="chk-row nw">
+                <span class="no">11</span>
+                <span class="nm">얼모스트블루 블러쉬 체크 머플러 (11종 택1)<span class="tg">오늘 신규</span></span>
+                <span class="rt"><b>29,800원</b><small>10/151</small></span>
+              </div>
+              <div class="chk-row nw">
+                <span class="no">12</span>
+                <span class="nm">비온타임 립틴타 듀오 홀리데이 세트<span class="tg">오늘 신규</span></span>
+                <span class="rt"><b>28,800원</b><small>5/198</small></span>
+              </div>
+              <div class="chk-row nw">
+                <span class="no">13</span>
+                <span class="nm">산리오 캐릭터즈 낮잠 피규어키링 랜덤 1종<span class="tg">오늘 신규</span></span>
+                <span class="rt"><b>8,000원</b><small>10/135</small></span>
+              </div>
+              <div class="chk-row nw">
+                <span class="no">14</span>
+                <span class="nm">휴그 리락쿠마 키링 디지털 카메라 (SD카드 포함)<span class="tg">오늘 신규</span></span>
+                <span class="rt"><b>34,900원</b><small>10/242</small></span>
+              </div>
+              <div class="chk-row nw">
+                <span class="no">15</span>
+                <span class="nm">디어에이 퍼펙트 밀착 커버 컨실러 팔레트 5color<span class="tg">오늘 신규</span></span>
+                <span class="rt"><b>15,120원</b><small>30/251</small></span>
+              </div>
+              <div class="chk-row nw">
+                <span class="no">16</span>
+                <span class="nm">타입넘버 홀리데이 핸드크림 09,91호 (+10ml)<span class="tg">오늘 신규</span></span>
+                <span class="rt"><b>10,800원</b><small>20/184</small></span>
+              </div>
+            </div>
+
+            <div class="chk-box">
+              <div class="bt">네이버 스토어 무료체험</div>
+              <p class="chk-li">오늘 신규 <b>1건</b> — 아베아 주름미백 비타민C세럼 20% <span class="mu">(30ml · 30,000원)</span> · 20명 모집 / 28명 신청 · 마감 12-20 23:59 · 발표 12-22 14:00</p>
+              <p class="chk-li">진행 중 — 쥬스투클렌즈 4종 <span class="mu">(~12-16)</span> · 터치인솔 스킨핏 베리어 블레미쉬 밤 <span class="mu">(오늘 23:59 마감)</span></p>
+            </div>
+          </div>
+
+          <div class="chk-sec">
+            <h3><span class="n">3</span>위버스 TWS<small>08:50 · 변동 없음</small></h3>
+            <p class="chk-li">TWIMI 14종 — 구매 가능 <b>4</b> / 품절 <b>10</b></p>
+            <div class="chk-ok">
+              <span>Lucky Draw (Can Badge) 5,000</span>
+              <span>Key Chain 23,000</span>
+              <span>Pin Badge 11,000</span>
+              <span>Deco Charm Set 22,000</span>
+            </div>
+            <p class="chk-li" style="margin-top:7px"><span class="mu">품절 — Plush Keyring · Face Cushion · Face Plush Keyring · Acrylic Keyring · String Pouch · Photocard Holder · Strap · Magnet · Sticker Set · Lucky Draw (Acrylic Clip)</span></p>
+            <div class="chk-box">
+              <p class="chk-li">플러시 키링 <span class="mu">(sales/69187)</span> — <b>전 캐릭터 품절 유지</b> · 10분 감시 정상 가동</p>
+              <p class="chk-li">신유 생일 모바일 <b>2개</b> — 결제완료 · 배송 예정 <b>2027-01-06~01-13</b></p>
+              <p class="chk-li">한국소비자원 피해구제 — 등록대기중 <span class="mu">(담당자 배정 2~3개월)</span></p>
+              <p class="chk-li">KB국민카드 해외이의제기 — 1차 진행 중 <span class="mu">(11/6 결제 JPY 4,600)</span></p>
+            </div>
+          </div>
+
+          <div class="chk-sec">
+            <h3><span class="n">4</span>듀오링고<small>09:00 기준</small></h3>
+            <div class="chk-duo"><b>3위</b><span>7,214 XP</span></div>
+            <p class="chk-li">4위에 <b>+444</b> · <b>819일</b> 연속 · 보석 <b>4,219</b> · 하트 <b>1/5</b></p>
+            <p class="chk-li"><span class="mu">19:00 리그 마감 · 지금 순위는 위 브리핑 카드의 최신 값이에요.</span></p>
+          </div>
+
+          <p class="chk-foot">09:00 수집 기준 · 자동 신청 없음 · 주문번호 등 개인정보는 빼고 정리했어요. 전체 후보 352건 목록은 따로 보관 중이에요.</p>
+        </div>
+      </details>
 
       <div class="card">
         <div class="card-head">
